@@ -18,32 +18,30 @@
 
 :root {
   color-scheme: light;
-  --pf-canvas: #f7f6f2;
+  --pf-canvas: #fafaf8;
   --pf-surface: #ffffff;
-  --pf-subtle: #f0eee7;
-  --pf-line: #e4e1d7;
-  --pf-line-strong: #ccc7b8;
-  --pf-ink: #141412;
-  --pf-ink-muted: #57554d;
-  --pf-ink-faint: #87847a;
+  --pf-subtle: #f3f2ee;
+  --pf-line: #e6e4dc;
+  --pf-line-strong: #cfccc0;
+  --pf-ink: #141413;
+  --pf-ink-muted: #5a5850;
+  --pf-ink-faint: #8c897f;
   --pf-accent: #b45309;
   --pf-positive: #15803d;
-  --pf-dot: rgba(20, 20, 18, 0.08);
 }
 
 .dark {
   color-scheme: dark;
-  --pf-canvas: #0b0b0a;
-  --pf-surface: #131311;
-  --pf-subtle: #1b1b18;
-  --pf-line: #262621;
-  --pf-line-strong: #3a3a33;
-  --pf-ink: #f4f3ee;
-  --pf-ink-muted: #a3a095;
-  --pf-ink-faint: #706d64;
+  --pf-canvas: #0d0d0c;
+  --pf-surface: #141412;
+  --pf-subtle: #1c1c19;
+  --pf-line: #262622;
+  --pf-line-strong: #3a3a34;
+  --pf-ink: #f3f2ed;
+  --pf-ink-muted: #9e9b91;
+  --pf-ink-faint: #6d6a62;
   --pf-accent: #d97706;
   --pf-positive: #22c55e;
-  --pf-dot: rgba(244, 243, 238, 0.06);
 }
 
 @layer base {
@@ -58,13 +56,7 @@
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
   }
-}
-
-.hero-grid {
-  background-image: radial-gradient(var(--pf-dot) 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,354 +1,241 @@
-export type ProjectCategory = 'web3' | 'product' | '3d-oss'
-
 export interface ProjectImage {
   src: string
   caption: string
 }
 
-export interface FeaturedProject {
-  id: string
-  repo: string
+export interface RepoItem {
+  name: string
   title: string
-  tagline: string
   description: string
-  category: ProjectCategory
-  badge: string
-  status: 'Live' | 'Testnet Live' | 'Prototype' | 'Open Source'
-  year: string
-  flagship?: boolean
+  language: string
+  homepage?: string
+  gnoweb?: string
+  githubUrl: string
+  pushedAt: string
+  stars: number
+  forks: number
+  fork: boolean
+  topics: string[]
+  featured: boolean
+  order: number
   coverImage?: string
   gallery?: ProjectImage[]
-  fallbackVisual?: 'genealogy' | 'tea' | 'dota'
-  highlights: string[]
-  stack: string[]
-  links: {
-    live?: string
-    gnoweb?: string
-    github: string
-  }
+  note?: string
 }
 
 export const PROFILE = {
   name: 'Hung Nguyen',
   handle: 'killdabeat91',
-  role: 'Web3 & Full-Stack Builder',
   location: 'Vietnam',
-  headline: 'Shipping deterministic Web3 protocols, real-time analytics & tactile web apps.',
-  bio: 'Dev by day, problem-solver by night. Building integer-exact smart contracts on Gno.land, real-time RWA market intelligence, and clean TypeScript + React interfaces.',
+  bio: 'Software builder working on Web3 smart contracts (Gno.land), real-time market analytics, and TypeScript / React web apps.',
   avatarUrl: 'https://avatars.githubusercontent.com/u/126967392?v=4',
   githubUrl: 'https://github.com/killdabeat91',
   gnoAddress: 'g163vla4kt6wd2aghv0qwyazjuvtw30npuy92yk7',
-  gnoProfileUrl: 'https://onyx.testnets.gno.land/r/g163vla4kt6wd2aghv0qwyazjuvtw30npuy92yk7/hourglass',
-  // Update these anytime with your public handles
-  xUrl: '',
-  email: '',
+  gnoRealmUrl: 'https://onyx.testnets.gno.land/r/g163vla4kt6wd2aghv0qwyazjuvtw30npuy92yk7/hourglass',
 }
 
-export const FEATURED_PROJECTS: FeaturedProject[] = [
-  {
-    id: 'hourglass',
-    repo: 'hourglass',
+// Optional rich overrides for specific repos (descriptions, local previews, gnoweb links).
+// Any NEW public repo with a live Website / GitHub Pages OR topic "featured" is automatically
+// promoted to Featured Builds without editing this file!
+export interface RepoOverride {
+  title?: string
+  description?: string
+  homepage?: string
+  gnoweb?: string
+  note?: string
+  featured?: boolean
+  order?: number
+  coverImage?: string
+  gallery?: ProjectImage[]
+  topics?: string[]
+  language?: string
+}
+
+export const REPO_OVERRIDES: Record<string, RepoOverride> = {
+  hourglass: {
     title: 'Hourglass',
-    tagline: 'Programmable Vesting Curves & Native ugnot Streaming on Gno.land',
     description:
-      'Trustless payment streaming and 4-shape vesting vault on Gno.land (onyx-1). Separates a reusable 128/192-bit zero-float math & on-chain SVG package from a solvent vault realm, paired with a zero-backend React dApp.',
-    category: 'web3',
-    badge: 'Gnome Tavern Hackathon',
-    status: 'Testnet Live',
-    year: '2026',
-    flagship: true,
+      'Trustless native ugnot payment streaming & 4-shape programmable vesting vault on Gno.land (onyx-1) with 128/192-bit integer math and on-chain SVG charts.',
+    homepage: 'https://killdabeat91.github.io/hourglass/',
+    gnoweb: 'https://onyx.testnets.gno.land/r/g163vla4kt6wd2aghv0qwyazjuvtw30npuy92yk7/hourglass',
+    note: 'Gno.land · Gnome Tavern',
+    featured: true,
+    order: 1,
     coverImage: '/previews/hourglass-dark.png',
     gallery: [
-      {
-        src: '/previews/hourglass-dark.png',
-        caption: 'Live onyx-1 Vault Dashboard — Locked TVL, ticking Claimable Now & Solvency check',
-      },
-      {
-        src: '/previews/hourglass-svg.png',
-        caption: 'Stream Inspector — Native vector chart generated 100% on-chain via gno.land/p/nt/svg/v0',
-      },
-      {
-        src: '/previews/hourglass-curves.png',
-        caption: 'Compare 4 Curves — Frontloaded, Linear, Stepped tranches & Backloaded (t²) timeline scrubber',
-      },
-      {
-        src: '/previews/hourglass-adena.png',
-        caption: 'Live Adena Wallet Approve Transaction on onyx-1 + 1-click gnokey CLI export',
-      },
+      { src: '/previews/hourglass-dark.png', caption: 'Live onyx-1 Vault Dashboard & Solvency Check' },
+      { src: '/previews/hourglass-svg.png', caption: 'On-Chain Vector SVG Chart (gno.land/p/nt/svg/v0)' },
+      { src: '/previews/hourglass-curves.png', caption: '4-Curve Comparison Lab (Linear, Stepped, Backloaded, Frontloaded)' },
+      { src: '/previews/hourglass-adena.png', caption: 'Live Adena Wallet Transaction Approval on onyx-1' },
     ],
-    highlights: [
-      '128/192-bit exact integer math (zero floating-point drift, zero dust loss)',
-      'Native on-chain SVG charts via p/nt/svg/v0 + zero-infra gnoweb fallback',
-      'Live Adena Wallet broadcast, gnokey CLI & 19 passing Gno unit tests',
-    ],
-    stack: ['Gno v1.8.1', 'React 19', 'TypeScript', 'Tailwind v4', 'Recharts', 'Adena Wallet'],
-    links: {
-      live: 'https://killdabeat91.github.io/hourglass/',
-      gnoweb: 'https://onyx.testnets.gno.land/r/g163vla4kt6wd2aghv0qwyazjuvtw30npuy92yk7/hourglass',
-      github: 'https://github.com/killdabeat91/hourglass',
-    },
+    topics: ['gno', 'web3', 'react', 'typescript'],
   },
-  {
-    id: 'rwa-pulse',
-    repo: 'rwa-pulse',
+  'rwa-pulse': {
     title: 'RWA Pulse',
-    tagline: 'Real-Time Market Monitor & Cross-Issuer Spread Scanner for Tokenized RWAs',
     description:
-      'Live analytics terminal powered by the CoinMarketCap Pro API v5 Real-World Assets suite. Surfaces real-time wrapper spreads in basis points across Paxos, Tether, Ondo, Backed, bStocks, Robinhood & Republic.',
-    category: 'web3',
-    badge: 'CoinMarketCap Hackathon',
-    status: 'Live',
-    year: '2026',
-    flagship: true,
+      'Real-time tokenized Real-World Assets monitor and cross-issuer spread scanner built on CoinMarketCap Pro API v5.',
+    homepage: 'https://rwa-pulse-eosin.vercel.app/',
+    note: 'CMC API Hackathon',
+    featured: true,
+    order: 2,
     coverImage: '/previews/rwa-pulse.png',
-    gallery: [
-      {
-        src: '/previews/rwa-pulse.png',
-        caption: 'RWA Pulse Dashboard — Global crypto benchmark, issuer share & cross-issuer spread radar',
-      },
-    ],
-    highlights: [
-      'Cross-Issuer Wrapper Spread Radar in bps & % with automatic unit normalization',
-      'Top 10 Market Cap vs 24h Volume chart with Dual/Shared axis toggle',
-      '14-day indexed two-asset performance comparison from batched v5 quotes',
-    ],
-    stack: ['TypeScript', 'React', 'Next.js / Vite', 'Recharts', 'CMC Pro API v5', 'Vercel'],
-    links: {
-      live: 'https://rwa-pulse-eosin.vercel.app/',
-      github: 'https://github.com/killdabeat91/rwa-pulse',
-    },
+    gallery: [{ src: '/previews/rwa-pulse.png', caption: 'RWA Pulse Dashboard & Cross-Issuer Spread Radar' }],
+    topics: ['rwa', 'analytics', 'typescript', 'vercel'],
   },
-  {
-    id: 'traffic-3d',
-    repo: 't-junction-traffic-simulation-3d-vietnam',
+  't-junction-traffic-simulation-3d-vietnam': {
     title: 'Vietnam T-Junction 3D Sim',
-    tagline: 'Interactive Three.js Urban Traffic & Motorbike Filtering Simulation',
     description:
-      'Browser-based 3D intersection simulator modeling Vietnamese road dynamics: motorbike lane filtering, right-turn-on-red signals, overtaking lane changes, countdown traffic lights, and dynamic day/night cycles.',
-    category: '3d-oss',
-    badge: 'WebGL / 3D Simulation',
-    status: 'Open Source',
-    year: '2025',
+      'Browser 3D intersection traffic simulation in Three.js modeling motorbike filtering, lane changing, countdown traffic lights, and day/night lighting.',
+    note: 'Three.js / WebGL',
+    featured: true,
+    order: 3,
     coverImage: '/previews/traffic-3d.png',
-    gallery: [
-      {
-        src: '/previews/traffic-3d.png',
-        caption: 'Real-time Three.js 3D intersection with cars, motorbikes, trucks & live countdown signals',
-      },
-    ],
-    highlights: [
-      'Realistic multi-agent yielding, overtaking & motorbike lane-filtering logic',
-      'Dynamic day/night lighting, shadows, countdown traffic lights & orbit camera',
-    ],
-    stack: ['Three.js', 'JavaScript', 'WebGL', 'Simulation'],
-    links: {
-      github: 'https://github.com/killdabeat91/t-junction-traffic-simulation-3d-vietnam',
-    },
+    gallery: [{ src: '/previews/traffic-3d.png', caption: '3D Intersection Simulation with Three.js' }],
+    topics: ['threejs', 'webgl', '3d'],
   },
-  {
-    id: 'genealogy-hub',
-    repo: 'GenelogyHub',
+  genelogyhub: {
     title: 'Genealogy Hub',
-    tagline: 'SwiftUI-Inspired Family Tree & Heritage Management Platform',
     description:
-      'Bilingual (VI/EN) family heritage application featuring an interactive zoom/pan family tree, solar-to-lunar Can-Chi calendar conversion, transparent clan fund tracking, and event countdowns.',
-    category: 'product',
-    badge: 'Full-Stack UI',
-    status: 'Open Source',
-    year: '2026',
-    fallbackVisual: 'genealogy',
-    highlights: [
-      'Interactive zoomable family graph + rich member biographies & heritage gallery',
-      'Vietnamese Lunar Calendar (Can-Chi / Zodiac) conversion & transparent fund ledger',
-    ],
-    stack: ['React', 'Vite', 'JavaScript', 'Dark Mode', 'i18n (VI/EN)'],
-    links: {
-      github: 'https://github.com/killdabeat91/GenelogyHub',
-    },
+      'Bilingual (VI/EN) family tree and heritage management app in React + Vite with interactive zoom/pan graph, lunar calendar conversion, and clan fund ledger.',
+    featured: true,
+    order: 4,
   },
-  {
-    id: 'tea-app-hub',
-    repo: 'TeaAppHub',
+  teaapphub: {
     title: 'TeaAppHub',
-    tagline: 'Zero-Install Milk Tea Ordering Concept for Zalo Mini App',
     description:
-      'Interactive product prototype & landing page tailored for Vietnam’s 74M+ Zalo users — demonstrating a 30-second in-chat ordering flow with zero app-store friction.',
-    category: 'product',
-    badge: 'Zalo Mini App Concept',
-    status: 'Prototype',
-    year: '2026',
-    fallbackVisual: 'tea',
-    highlights: [
-      'Interactive mobile ordering prototype embedded directly in product showcase',
-      'Designed around Zalo Mini App UX constraints with bilingual documentation',
-    ],
-    stack: ['React', 'Vite', 'Zalo Mini App', 'UI Prototype'],
-    links: {
-      github: 'https://github.com/killdabeat91/TeaAppHub',
-    },
+      'Zalo Mini App ordering concept and interactive UI prototype for milk tea shops in Vietnam.',
   },
-  {
-    id: 'awesome-dota2',
-    repo: 'awesome-dota2-resources',
+  'awesome-dota2-resources': {
     title: 'Awesome Dota 2 Resources',
-    tagline: 'Curated Directory of Dota 2 Analytics, Guides & Learning Tools',
     description:
-      'Community-maintained open-source awesome-list organizing top Dota 2 educational channels, replay analytics platforms, hero guides, and esports resources.',
-    category: '3d-oss',
-    badge: 'Curated Open Source',
-    status: 'Open Source',
-    year: '2026',
-    fallbackVisual: 'dota',
-    highlights: [
-      'Structured learning tracks for beginners through Immortal-rank analytics',
-      'Clean Markdown taxonomy covering OpenDota, Stratz, Dotabuff & coaching channels',
-    ],
-    stack: ['Markdown', 'Open Source', 'Curated List'],
-    links: {
-      github: 'https://github.com/killdabeat91/awesome-dota2-resources',
-    },
+      'Curated open-source directory of Dota 2 analytics tools, tutorials, coaching channels, and learning guides.',
+    language: 'Markdown',
   },
-]
+  'nextjs-blog-app': {
+    title: 'Next.js Blog App',
+    description: 'TypeScript blog application built with Next.js.',
+  },
+  'fullstackopen-part0': {
+    title: 'Full Stack Open — Part 0',
+    description: 'Web application architecture fundamentals and SPA sequence diagrams.',
+  },
+}
 
-// Curated fallback metadata for the live GitHub repository index
-export interface RepoFallback {
+// Snapshot used while loading or if GitHub API rate limit is reached
+export const FALLBACK_SNAPSHOT: Array<{
   name: string
-  description: string
-  language: string
-  homepage?: string
+  description: string | null
+  homepage: string | null
+  language: string | null
   pushed_at: string
   stargazers_count: number
   forks_count: number
-  fork?: boolean
-  topics: string[]
-}
-
-export const FALLBACK_REPOS: RepoFallback[] = [
+  fork: boolean
+  has_pages?: boolean
+  topics?: string[]
+}> = [
   {
     name: 'hourglass',
-    description:
-      'Programmable vesting curves & native ugnot payment streaming vault on Gno.land (onyx-1) with on-chain SVG charts.',
-    language: 'TypeScript',
+    description: null,
     homepage: 'https://killdabeat91.github.io/hourglass/',
+    language: 'TypeScript',
     pushed_at: '2026-12-06T15:25:52Z',
     stargazers_count: 0,
     forks_count: 0,
-    topics: ['gno', 'web3', 'vesting', 'defi', 'react'],
+    fork: false,
+    has_pages: true,
+    topics: ['gno', 'web3', 'typescript'],
   },
   {
     name: 'rwa-pulse',
-    description:
-      'Real-time tokenized RWA market monitor and cross-issuer wrapper spread scanner built on CoinMarketCap Pro API v5.',
-    language: 'TypeScript',
+    description: null,
     homepage: 'https://rwa-pulse-eosin.vercel.app',
+    language: 'TypeScript',
     pushed_at: '2026-12-06T10:16:57Z',
     stargazers_count: 0,
     forks_count: 0,
-    topics: ['rwa', 'analytics', 'fintech', 'typescript'],
+    fork: false,
+    topics: ['rwa', 'analytics', 'typescript'],
   },
   {
     name: 'agent402-toolkit',
     description:
-      'Open-source x402 toolkit: seller helpers, buyer MCP wallet with spend limits (Solana + Base), and bonded jobs on Solana.',
+      'Open-source x402 toolkit: seller helpers, a buyer MCP wallet with spend limits (Solana + Base), and bonded jobs on Solana.',
+    homepage: '',
     language: 'TypeScript',
     pushed_at: '2026-12-05T09:59:10Z',
     stargazers_count: 0,
     forks_count: 0,
     fork: true,
-    topics: ['x402', 'mcp', 'solana', 'base'],
+    topics: ['x402', 'mcp'],
   },
   {
     name: 'GenelogyHub',
     description:
-      'SwiftUI-inspired family tree & heritage management app — interactive genealogy graph, lunar calendar events & fund tracking.',
+      'Family tree & heritage management app — React + Vite, interactive genealogy tree, lunar calendar events, fund management & bilingual (VI/EN) support.',
+    homepage: '',
     language: 'JavaScript',
     pushed_at: '2026-02-26T07:44:13Z',
     stargazers_count: 0,
     forks_count: 1,
-    topics: ['react', 'vite', 'family-tree', 'dark-mode'],
+    fork: false,
+    topics: ['react', 'vite', 'family-tree'],
   },
   {
     name: 'TeaAppHub',
-    description: 'Zalo Mini App concept for milk tea ordering — interactive UI prototype & landing page.',
+    description: 'Zalo Mini App concept for milk tea ordering — UI prototype & landing page.',
+    homepage: '',
     language: 'JavaScript',
     pushed_at: '2026-02-27T07:28:50Z',
     stargazers_count: 0,
     forks_count: 0,
-    topics: ['zalo-mini-app', 'react', 'vite', 'prototype'],
+    fork: false,
+    topics: ['react', 'vite', 'zalo-mini-app'],
   },
   {
     name: 'awesome-dota2-resources',
     description:
-      'Curated list of top Dota 2 guides, tutorials, analytics tools, and community resources.',
+      'A curated list of the best Dota 2 guides, tutorials, YouTube channels, analytics tools, and community resources.',
+    homepage: '',
     language: 'Markdown',
     pushed_at: '2026-03-01T07:36:37Z',
     stargazers_count: 0,
     forks_count: 1,
-    topics: ['awesome-list', 'dota2', 'resources'],
+    fork: false,
+    topics: ['awesome-list', 'dota2'],
   },
   {
     name: 't-junction-traffic-simulation-3d-vietnam',
-    description:
-      'Web-based 3D Vietnamese T-junction traffic simulation built with Three.js featuring motorbike filtering & dynamic lighting.',
+    description: null,
+    homepage: null,
     language: 'JavaScript',
     pushed_at: '2025-12-06T11:35:47Z',
     stargazers_count: 0,
     forks_count: 0,
-    topics: ['threejs', 'webgl', '3d', 'simulation'],
+    fork: false,
+    topics: ['threejs', '3d'],
   },
   {
     name: 'nextjs-blog-app',
-    description: 'Full-stack TypeScript blog application built with Next.js.',
+    description: null,
+    homepage: null,
     language: 'TypeScript',
     pushed_at: '2026-10-27T15:08:36Z',
     stargazers_count: 0,
     forks_count: 0,
+    fork: false,
     topics: ['nextjs', 'typescript'],
   },
   {
     name: 'fullstackopen-part0',
-    description: 'Full Stack Open (University of Helsinki) — modern web app architecture & SPA sequence diagrams.',
+    description: null,
+    homepage: null,
     language: 'JavaScript',
     pushed_at: '2026-10-29T07:41:42Z',
     stargazers_count: 0,
     forks_count: 0,
-    topics: ['fullstackopen', 'web'],
-  },
-]
-
-export const STACK_GROUPS = [
-  {
-    title: 'Smart Contracts & Web3',
-    items: [
-      'Gno (v1.8.1)',
-      '128/192-bit Integer Math',
-      'On-Chain SVG (p/nt/svg)',
-      'Adena Wallet / gnokey',
-      'ABCI RPC (vm/qeval)',
-      'x402 / MCP Payments',
-    ],
-  },
-  {
-    title: 'Frontend & Data Visualization',
-    items: [
-      'React 19',
-      'TypeScript',
-      'Next.js & Vite',
-      'Tailwind CSS v4',
-      'Recharts & SVG',
-      'Three.js / WebGL',
-    ],
-  },
-  {
-    title: 'Backend, Infra & Shipping',
-    items: [
-      'Node.js',
-      'CoinMarketCap Pro API',
-      'GitHub Actions CI/CD',
-      'GitHub Pages & Vercel',
-      'Playwright Automation',
-      'Zero-Backend dApps',
-    ],
+    fork: false,
+    topics: [],
   },
 ]
 
@@ -361,4 +248,59 @@ export const LANG_COLORS: Record<string, string> = {
   Python: '#3572a5',
   CSS: '#6366f1',
   HTML: '#e34c26',
+  Rust: '#dea584',
+}
+
+export function prettifyRepoName(name: string): string {
+  return name
+    .replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (ch) => ch.toUpperCase())
+}
+
+export function normalizeRepos(rawList: typeof FALLBACK_SNAPSHOT): RepoItem[] {
+  return rawList
+    .filter((r) => r.name.toLowerCase() !== `${PROFILE.handle}.github.io`)
+    .map((r) => {
+      const ov = REPO_OVERRIDES[r.name.toLowerCase()]
+      const topics = r.topics?.length ? r.topics : ov?.topics || []
+      const liveUrl =
+        r.homepage?.trim() ||
+        ov?.homepage ||
+        (r.has_pages ? `https://${PROFILE.handle}.github.io/${r.name}/` : undefined)
+
+      const hasFeaturedTopic = topics.some((t) =>
+        ['featured', 'showcase', 'portfolio'].includes(t.toLowerCase()),
+      )
+      // Automatically feature any original repo with topic "featured"/"showcase" OR a live deployed site!
+      const autoFeatured = !r.fork && (hasFeaturedTopic || Boolean(liveUrl))
+      const isFeatured = ov?.featured ?? autoFeatured
+
+      // Use local screenshot if configured, or automatic GitHub OpenGraph preview so every featured card aligns cleanly
+      const autoCover =
+        ov?.coverImage ||
+        (isFeatured ? `https://opengraph.githubassets.com/1/${PROFILE.handle}/${r.name}` : undefined)
+
+      return {
+        name: r.name,
+        title: ov?.title || prettifyRepoName(r.name),
+        description:
+          r.description?.trim() ||
+          ov?.description ||
+          'Open-source repository on GitHub.',
+        language: r.language || ov?.language || 'Code',
+        homepage: liveUrl,
+        gnoweb: ov?.gnoweb,
+        githubUrl: `https://github.com/${PROFILE.handle}/${r.name}`,
+        pushedAt: r.pushed_at,
+        stars: r.stargazers_count ?? 0,
+        forks: r.forks_count ?? 0,
+        fork: r.fork,
+        topics: topics.filter((t) => !['featured', 'showcase', 'portfolio'].includes(t.toLowerCase())),
+        featured: isFeatured,
+        order: ov?.order ?? 100,
+        coverImage: autoCover,
+        gallery: ov?.gallery,
+        note: ov?.note,
+      }
+    })
 }
