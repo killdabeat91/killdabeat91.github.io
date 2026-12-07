@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--pf-canvas);
+  --color-surface: var(--pf-surface);
+  --color-subtle: var(--pf-subtle);
+  --color-line: var(--pf-line);
+  --color-line-strong: var(--pf-line-strong);
+  --color-ink: var(--pf-ink);
+  --color-ink-muted: var(--pf-ink-muted);
+  --color-ink-faint: var(--pf-ink-faint);
+  --color-accent: var(--pf-accent);
+  --color-positive: var(--pf-positive);
+}
+
+:root {
+  color-scheme: light;
+  --pf-canvas: #f7f6f2;
+  --pf-surface: #ffffff;
+  --pf-subtle: #f0eee7;
+  --pf-line: #e4e1d7;
+  --pf-line-strong: #ccc7b8;
+  --pf-ink: #141412;
+  --pf-ink-muted: #57554d;
+  --pf-ink-faint: #87847a;
+  --pf-accent: #b45309;
+  --pf-positive: #15803d;
+  --pf-dot: rgba(20, 20, 18, 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+  --pf-canvas: #0b0b0a;
+  --pf-surface: #131311;
+  --pf-subtle: #1b1b18;
+  --pf-line: #262621;
+  --pf-line-strong: #3a3a33;
+  --pf-ink: #f4f3ee;
+  --pf-ink-muted: #a3a095;
+  --pf-ink-faint: #706d64;
+  --pf-accent: #d97706;
+  --pf-positive: #22c55e;
+  --pf-dot: rgba(244, 243, 238, 0.06);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: var(--pf-canvas);
+    color: var(--pf-ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+.hero-grid {
+  background-image: radial-gradient(var(--pf-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
