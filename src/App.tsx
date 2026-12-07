@@ -53,11 +53,10 @@ function CardCover({
   }
 
   return (
-    <a
-      href={repo.homepage || repo.githubUrl}
-      target="_blank"
-      rel="noreferrer"
-      className="relative flex aspect-video w-full flex-col justify-between overflow-hidden border-b border-line bg-subtle/75 p-5 transition-colors group-hover:bg-subtle"
+    <button
+      type="button"
+      onClick={onClick}
+      className="relative flex aspect-video w-full flex-col justify-between overflow-hidden border-b border-line bg-subtle/75 p-5 text-left transition-colors group-hover:bg-subtle"
     >
       <div
         className="h-0.5 w-10 rounded-full opacity-80"
@@ -81,7 +80,7 @@ function CardCover({
           </span>
         ))}
       </div>
-    </a>
+    </button>
   )
 }
 
@@ -243,7 +242,8 @@ export default function App() {
               return (
                 <article
                   key={repo.name}
-                  className="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-line-strong"
+                  onClick={() => setPreviewProject(repo)}
+                  className="group flex cursor-pointer flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-line-strong"
                 >
                   {/* 16:9 Preview (real screenshot, repo preview.png, or clean Linear native cover) */}
                   <CardCover
@@ -255,14 +255,9 @@ export default function App() {
                   {/* Compact Card Content */}
                   <div className="flex flex-1 flex-col p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <a
-                        href={repo.homepage || repo.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="truncate text-sm font-semibold tracking-tight text-ink hover:underline"
-                      >
+                      <h2 className="truncate text-sm font-semibold tracking-tight text-ink group-hover:underline">
                         {repo.title}
-                      </a>
+                      </h2>
                       <span className="shrink-0 font-mono text-[11px] text-ink-faint">
                         {yearOf(repo.pushedAt)}
                       </span>
@@ -273,7 +268,10 @@ export default function App() {
                     </p>
 
                     {/* Clean Footer Row */}
-                    <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-line pt-3 text-xs">
+                    <div
+                      className="mt-3.5 flex items-center justify-between gap-2 border-t border-line pt-3 text-xs"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       <div className="flex items-center gap-3">
                         {repo.homepage && (
                           <a
