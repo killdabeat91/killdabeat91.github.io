@@ -30,8 +30,6 @@ export const PROFILE = {
   bio: 'Software builder working on Web3 smart contracts (Gno.land), real-time market analytics, and TypeScript / React web apps.',
   avatarUrl: 'https://avatars.githubusercontent.com/u/126967392?v=4',
   githubUrl: 'https://github.com/killdabeat91',
-  gnoAddress: 'g163vla4kt6wd2aghv0qwyazjuvtw30npuy92yk7',
-  gnoRealmUrl: 'https://onyx.testnets.gno.land/r/g163vla4kt6wd2aghv0qwyazjuvtw30npuy92yk7/hourglass',
 }
 
 // Optional rich overrides for specific repos (descriptions, local previews, gnoweb links).

@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowUpRight,
-  Check,
-  Copy,
   Github,
   Images,
   Moon,
@@ -94,7 +92,6 @@ export default function App() {
   const [filter, setFilter] = useState<FilterMode>('original')
   const [query, setQuery] = useState('')
   const [previewProject, setPreviewProject] = useState<RepoItem | null>(null)
-  const [copiedAddr, setCopiedAddr] = useState(false)
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
@@ -146,12 +143,6 @@ export default function App() {
       })
   }, [repos, filter, query])
 
-  function copyAddr() {
-    navigator.clipboard?.writeText(PROFILE.gnoAddress)
-    setCopiedAddr(true)
-    setTimeout(() => setCopiedAddr(false), 1500)
-  }
-
   return (
     <div className="min-h-screen bg-canvas text-ink">
       {/* Compact Linear-Style Top Bar */}
@@ -172,24 +163,6 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={copyAddr}
-              title="Copy Gno.land address"
-              className="hidden items-center gap-1.5 rounded border border-line bg-subtle px-2.5 py-1.5 font-mono text-[11px] text-ink-muted hover:border-line-strong hover:text-ink md:inline-flex"
-            >
-              {copiedAddr ? (
-                <Check className="h-3 w-3 text-positive" />
-              ) : (
-                <Copy className="h-3 w-3 text-ink-faint" />
-              )}
-              <span>
-                {copiedAddr
-                  ? 'Copied'
-                  : `${PROFILE.gnoAddress.slice(0, 7)}…${PROFILE.gnoAddress.slice(-4)}`}
-              </span>
-            </button>
-
             <button
               type="button"
               onClick={() => setDark(!dark)}
