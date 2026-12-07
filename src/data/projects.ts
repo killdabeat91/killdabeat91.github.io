@@ -275,10 +275,10 @@ export function normalizeRepos(rawList: typeof FALLBACK_SNAPSHOT): RepoItem[] {
       const autoFeatured = !r.fork && (hasFeaturedTopic || Boolean(liveUrl))
       const isFeatured = ov?.featured ?? autoFeatured
 
-      // Use local screenshot if configured, or automatic GitHub OpenGraph preview so every featured card aligns cleanly
+      // Local high-res screenshot if configured, otherwise auto-check repo's preview.png (falls back to clean Linear card cover!)
       const autoCover =
         ov?.coverImage ||
-        (isFeatured ? `https://opengraph.githubassets.com/1/${PROFILE.handle}/${r.name}` : undefined)
+        `https://raw.githubusercontent.com/${PROFILE.handle}/${r.name}/main/preview.png`
 
       return {
         name: r.name,
